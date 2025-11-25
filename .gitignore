@@ -22,3 +22,6 @@ target
 
 # VS Code
 *.vsix
+
+# db data
+data/
