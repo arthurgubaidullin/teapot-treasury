@@ -11,3 +11,4 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 surrealdb = { version = "2.4" }
 rand = { version = "0.9" }
 serde = { version = "1.0", features = ["derive", "rc"] }
+uuid = { version = "1.18", features = ["v7"] }

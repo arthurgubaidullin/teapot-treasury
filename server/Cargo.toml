@@ -13,3 +13,4 @@ tracing-subscriber = { workspace = true, features = ["env-filter"] }
 surrealdb = { workspace = true }
 rand = { workspace = true }
 serde = { workspace = true, features = ["derive", "rc"] }
+uuid = { workspace = true, features = ["v7"] }
