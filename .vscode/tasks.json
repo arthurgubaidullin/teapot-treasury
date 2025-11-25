@@ -1,0 +1,87 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "cargo",
+      "command": "build",
+      "problemMatcher": ["$rustc"],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "label": "cargo: build",
+      "icon": { "id": "gear" },
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": true,
+        "clear": true
+      },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "type": "cargo",
+      "command": "test",
+      "problemMatcher": ["$rustc"],
+      "group": {
+        "kind": "test",
+        "isDefault": false
+      },
+      "label": "cargo: test",
+      "icon": { "id": "checklist" },
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": true,
+        "clear": true
+      },
+      "dependsOn": ["cargo: build"],
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "type": "cargo",
+      "command": "clippy",
+      "args": [
+        "--",
+        "-D",
+        "clippy::all",
+        "-D",
+        "clippy::pedantic",
+        "-W",
+        "clippy::nursery",
+        "-A",
+        "clippy::missing_errors_doc"
+      ],
+      "problemMatcher": ["$rustc"],
+      "group": {
+        "kind": "test",
+        "isDefault": false
+      },
+      "label": "cargo: lint",
+      "icon": { "id": "sparkle" },
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": true,
+        "clear": true
+      },
+      "dependsOn": ["cargo: build"],
+      "runOptions": { "instanceLimit": 1 }
+    },
+
+    {
+      "label": "build",
+      "dependsOn": ["cargo: build", "cargo: test", "cargo: lint"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
