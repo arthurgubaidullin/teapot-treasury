@@ -17,4 +17,18 @@ where
     fn get_donations(
         &self,
     ) -> impl Future<Output = Result<Vec<rules::Donation>, Box<dyn Error>>> + Send;
+
+    fn create_account(
+        &self,
+        account: rules::Account,
+    ) -> impl Future<Output = Result<(), Box<dyn Error>>> + Send;
+
+    fn get_account(
+        &self,
+        id: &str,
+    ) -> impl Future<Output = Result<Option<rules::Account>, Box<dyn Error>>> + Send;
+
+    fn get_accounts(
+        &self,
+    ) -> impl Future<Output = Result<Vec<rules::Account>, Box<dyn Error>>> + Send;
 }

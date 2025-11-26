@@ -2,9 +2,9 @@ use sqlx::FromRow;
 
 #[derive(Debug, FromRow)]
 pub struct AccountRecord {
-    id: Box<str>,
-    name: Box<str>,
-    balance: i64,
+    pub(crate) id: Box<str>,
+    pub(crate) name: Box<str>,
+    pub(crate) balance: i64,
 }
 
 impl From<rules::Account> for AccountRecord {

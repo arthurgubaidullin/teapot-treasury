@@ -1,5 +1,5 @@
-use crate::donation_record::DonationRecord;
 use crate::person_field::PersonField;
+use crate::{account_record::AccountRecord, donation_record::DonationRecord};
 use repository::Repository;
 use sqlx::{Pool, Sqlite, query, query_as, types::Json};
 use std::{convert::Into, error::Error};
@@ -71,5 +71,57 @@ impl Repository for SqliteRepository {
         let donations = records.iter().map(From::from).collect();
 
         Ok(donations)
+    }
+
+    async fn create_account(&self, account: rules::Account) -> Result<(), Box<dyn Error>> {
+        let account: AccountRecord = account.into();
+
+        query!(
+            r#"
+                insert into accounts (id, name, balance) 
+                values (?, ?, ?)
+            "#,
+            account.id,
+            account.name,
+            account.balance
+        )
+        .execute(&self.executor)
+        .await?;
+
+        Ok(())
+    }
+
+    async fn get_account(&self, id: &str) -> Result<Option<rules::Account>, Box<dyn Error>> {
+        let record = query_as!(
+            AccountRecord,
+            r#"
+                select  id, name, balance
+                from accounts
+                where id = ?
+            "#,
+            id
+        )
+        .fetch_optional(&self.executor)
+        .await?;
+
+        let account = record.as_ref().map(From::from);
+
+        Ok(account)
+    }
+
+    async fn get_accounts(&self) -> Result<Vec<rules::Account>, Box<dyn Error>> {
+        let records = query_as!(
+            AccountRecord,
+            r#"
+                select  id, name, balance
+                from accounts
+            "#
+        )
+        .fetch_all(&self.executor)
+        .await?;
+
+        let accounts = records.iter().map(From::from).collect();
+
+        Ok(accounts)
     }
 }
