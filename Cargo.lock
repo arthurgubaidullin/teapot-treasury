@@ -3384,6 +3384,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "uuid",
+ "web-service",
 ]
 
 [[package]]

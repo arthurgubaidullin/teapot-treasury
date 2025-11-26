@@ -14,3 +14,4 @@ surrealdb = { workspace = true }
 rand = { workspace = true }
 serde = { workspace = true, features = ["derive", "rc"] }
 uuid = { workspace = true, features = ["v7"] }
+web-service = { path = "../web-service" }
