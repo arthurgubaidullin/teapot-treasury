@@ -5,3 +5,10 @@ edition = "2024"
 
 [dependencies]
 rules = { path = "../rules" }
+sqlx = { workspace = true, features = [
+    "sqlite",
+    "derive",
+    "macros",
+    "migrate",
+] }
+serde = { workspace = true, features = ["derive", "rc"] }
