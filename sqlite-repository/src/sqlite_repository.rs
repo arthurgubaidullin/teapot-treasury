@@ -1,5 +1,6 @@
 use crate::donation_record::DonationRecord;
 use crate::person_field::PersonField;
+use repository::Repository;
 use sqlx::{Pool, Sqlite, query, query_as, types::Json};
 use std::{convert::Into, error::Error};
 
@@ -19,8 +20,10 @@ where
     pub const fn new(executor: Pool<Sqlite>) -> Self {
         Self { executor }
     }
+}
 
-    pub async fn add_donation(&self, donation: rules::Donation) -> Result<(), Box<dyn Error>> {
+impl Repository for SqliteRepository {
+    async fn add_donation(&self, donation: rules::Donation) -> Result<(), Box<dyn Error>> {
         let donation: DonationRecord = donation.into();
 
         query!(
@@ -38,7 +41,7 @@ where
         Ok(())
     }
 
-    pub async fn get_donation(&self, id: &str) -> Result<Option<rules::Donation>, Box<dyn Error>> {
+    async fn get_donation(&self, id: &str) -> Result<Option<rules::Donation>, Box<dyn Error>> {
         let donation = query_as!(
             DonationRecord,
             r#"
