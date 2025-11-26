@@ -4717,6 +4717,11 @@ dependencies = [
 [[package]]
 name = "web-service"
 version = "0.1.0"
+dependencies = [
+ "repository",
+ "rules",
+ "service",
+]
 
 [[package]]
 name = "web-sys"
