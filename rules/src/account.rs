@@ -1,3 +1,5 @@
+use crate::AccountData;
+
 pub struct Account {
     id: Box<str>,
     name: Box<str>,
@@ -49,5 +51,11 @@ impl Account {
     #[must_use]
     pub const fn balance(&self) -> i64 {
         self.balance
+    }
+}
+
+impl<T: AccountData> From<&T> for Account {
+    fn from(data: &T) -> Self {
+        Self::new(data.id(), data.name(), data.balance())
     }
 }
