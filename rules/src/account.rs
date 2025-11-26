@@ -1,0 +1,38 @@
+pub struct Account {
+    id: Box<str>,
+    name: Box<str>,
+    balance: i64,
+}
+
+impl Account {
+    #[must_use]
+    pub fn new(id: &str, name: &str, balance: i64) -> Self {
+        Self {
+            id: id.into(),
+            name: name.into(),
+            balance,
+        }
+    }
+
+    #[must_use]
+    pub fn deposit(self, amount: i64) -> Self {
+        if amount <= 0 {
+            return self;
+        }
+
+        let balance = self.balance + amount;
+
+        Self::new(&self.id, &self.name, balance)
+    }
+
+    #[must_use]
+    pub fn withdraw(self, amount: i64) -> Self {
+        if amount <= 0 {
+            return self;
+        }
+
+        let balance = self.balance - amount;
+
+        Self::new(&self.id, &self.name, balance)
+    }
+}
