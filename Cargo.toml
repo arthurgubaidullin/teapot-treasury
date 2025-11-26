@@ -1,6 +1,13 @@
 [workspace]
 resolver = "3"
-members = ["repository", "rules", "server", "service", "sqlite-repository"]
+members = [
+    "repository",
+    "rules",
+    "server",
+    "service",
+    "sqlite-repository",
+    "web-service",
+]
 
 [workspace.dependencies]
 axum = { version = "0.8" }
