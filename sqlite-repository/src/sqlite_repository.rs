@@ -91,6 +91,31 @@ impl Repository for SqliteRepository {
         Ok(())
     }
 
+    async fn update_accounts(&self, accounts: Vec<rules::Account>) -> Result<(), Box<dyn Error>> {
+        let accounts: Vec<AccountRecord> = accounts.into_iter().map(From::from).collect();
+
+        let mut tx = self.executor.begin().await?;
+
+        for account in accounts {
+            query!(
+                r#" 
+                    update accounts
+                    set name = ?, balance = ?
+                    where id = ?
+                "#,
+                account.name,
+                account.balance,
+                account.id
+            )
+            .execute(&mut *tx)
+            .await?;
+        }
+
+        tx.commit().await?;
+
+        Ok(())
+    }
+
     async fn get_account(&self, id: &str) -> Result<Option<rules::Account>, Box<dyn Error>> {
         let record = query_as!(
             AccountRecord,

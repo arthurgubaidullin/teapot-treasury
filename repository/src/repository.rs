@@ -31,4 +31,9 @@ where
     fn get_accounts(
         &self,
     ) -> impl Future<Output = Result<Vec<rules::Account>, Box<dyn Error>>> + Send;
+
+    fn update_accounts(
+        &self,
+        accounts: Vec<rules::Account>,
+    ) -> impl Future<Output = Result<(), Box<dyn Error>>> + Send;
 }
