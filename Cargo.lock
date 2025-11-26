@@ -3389,6 +3389,10 @@ dependencies = [
 [[package]]
 name = "service"
 version = "0.1.0"
+dependencies = [
+ "repository",
+ "rules",
+]
 
 [[package]]
 name = "sha1"
