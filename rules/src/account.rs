@@ -1,8 +1,10 @@
 use crate::AccountData;
+use std::sync::Arc;
 
+#[derive(Debug, Clone)]
 pub struct Account {
-    id: Box<str>,
-    name: Box<str>,
+    id: Arc<str>,
+    name: Arc<str>,
     balance: i64,
 }
 
