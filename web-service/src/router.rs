@@ -1,9 +1,21 @@
-use axum::{Router, extract::State, http::StatusCode, response::IntoResponse, routing::post};
+use crate::new_donation::NewDonation;
+use axum::{Json, Router, extract::State, http::StatusCode, response::IntoResponse, routing::post};
 use repository::Repository;
 use service::Service;
 
-async fn add_donation<R: Repository>(State(_): State<Service<R>>) -> impl IntoResponse {
-    StatusCode::NOT_IMPLEMENTED
+async fn add_donation<R: Repository>(
+    State(service): State<Service<R>>,
+    Json(new_donation): Json<NewDonation>,
+) -> impl IntoResponse {
+    service
+        .add_donation(&new_donation)
+        .await
+        .map(|()| StatusCode::CREATED)
+        .map_err(|e| {
+            tracing::error!(e);
+
+            StatusCode::INTERNAL_SERVER_ERROR
+        })
 }
 
 fn donations_router<R: Repository + 'static>(service: Service<R>) -> Router {
