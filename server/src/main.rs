@@ -1,5 +1,6 @@
 use axum::{extract::MatchedPath, http::Request};
-use std::error::Error;
+use sqlx::SqlitePool;
+use std::{env, error::Error};
 use tower_http::trace::TraceLayer;
 use tracing::info_span;
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
@@ -19,7 +20,13 @@ async fn main() -> Result<(), Box<dyn Error>> {
         .with(tracing_subscriber::fmt::layer())
         .init();
 
-    let router = web_service::router();
+    let database_url = env::var("DATABASE_URL")?;
+
+    let connections = SqlitePool::connect_lazy(&database_url)?;
+
+    let sqlite_repository = sqlite_repository::SqliteRepository::new(connections);
+
+    let router = web_service::router(service::Service::new(sqlite_repository));
 
     let app = router.layer(
         TraceLayer::new_for_http().make_span_with(|request: &Request<_>| {
