@@ -8,6 +8,7 @@ where
     R: Repository,
     Self: Send + Sync,
 {
+    #[allow(clippy::future_not_send)]
     pub async fn transfer_funds(
         &self,
         from: &str,
