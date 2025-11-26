@@ -1,4 +1,5 @@
 mod add_donation;
+mod get_donations;
 mod new_donation;
 mod service;
 
