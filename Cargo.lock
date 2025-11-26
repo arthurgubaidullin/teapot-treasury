@@ -2853,6 +2853,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "rules"
+version = "0.1.0"
+
+[[package]]
 name = "rust-stemmers"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
