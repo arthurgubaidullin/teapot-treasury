@@ -4718,9 +4718,13 @@ dependencies = [
 name = "web-service"
 version = "0.1.0"
 dependencies = [
+ "axum",
  "repository",
  "rules",
+ "serde",
  "service",
+ "tracing",
+ "uuid",
 ]
 
 [[package]]

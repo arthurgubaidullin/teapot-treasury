@@ -7,3 +7,7 @@ edition = "2024"
 repository = { path = "../repository" }
 rules = { path = "../rules" }
 service = { path = "../service" }
+tracing = { workspace = true }
+axum = { workspace = true }
+serde = { workspace = true, features = ["derive", "rc"] }
+uuid = { workspace = true, features = ["v7"] }
