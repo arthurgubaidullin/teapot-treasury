@@ -13,3 +13,4 @@ sqlx = { workspace = true, features = [
     "json",
 ] }
 serde = { workspace = true, features = ["derive", "rc"] }
+repository = { path = "../repository" }
