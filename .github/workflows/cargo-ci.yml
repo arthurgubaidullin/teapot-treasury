@@ -17,7 +17,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-      - run: rustup update ${{ matrix.toolchain }} && rustup default ${{ matrix.toolchain }} && rustup component add clippy
+      - run: rustup update ${{ matrix.toolchain }} && rustup default ${{ matrix.toolchain }} && rustup component add clippy && cargo install sqlx-cli --no-default-features --features sqlite
+      - run: cargo sqlx database create && cargo sqlx migrate run && cargo sqlx prepare --workspace
       - run: cargo build --verbose
       - run: cargo test --verbose
       - run: cargo clippy --verbose -- -D clippy::all -D clippy::pedantic -W clippy::nursery -W clippy::missing_errors_doc
