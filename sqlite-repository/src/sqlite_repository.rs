@@ -56,4 +56,20 @@ impl Repository for SqliteRepository {
 
         Ok(donation.as_ref().map(Into::into))
     }
+
+    async fn get_donations(&self) -> Result<Vec<rules::Donation>, Box<dyn Error>> {
+        let records = query_as!(
+            DonationRecord,
+            r#"
+                select  id, amount, from_person as "from_person: Json<PersonField>"
+                from donations
+            "#
+        )
+        .fetch_all(&self.executor)
+        .await?;
+
+        let donations = records.iter().map(From::from).collect();
+
+        Ok(donations)
+    }
 }

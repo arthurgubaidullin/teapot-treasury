@@ -13,4 +13,8 @@ where
         &self,
         id: &str,
     ) -> impl Future<Output = Result<Option<rules::Donation>, Box<dyn Error>>> + Send;
+
+    fn get_donations(
+        &self,
+    ) -> impl Future<Output = Result<Vec<rules::Donation>, Box<dyn Error>>> + Send;
 }
