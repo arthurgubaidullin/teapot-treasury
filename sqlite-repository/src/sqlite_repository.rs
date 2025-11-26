@@ -20,11 +20,8 @@ where
         Self { executor }
     }
 
-    pub async fn add_donation(
-        &self,
-        donation: impl Into<DonationRecord>,
-    ) -> Result<(), Box<dyn Error>> {
-        let donation = donation.into();
+    pub async fn add_donation(&self, donation: rules::Donation) -> Result<(), Box<dyn Error>> {
+        let donation: DonationRecord = donation.into();
 
         query!(
             r#"
