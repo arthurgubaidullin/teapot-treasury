@@ -1,4 +1,4 @@
-use crate::Person;
+use crate::{DonationData, Person};
 use std::sync::Arc;
 
 pub struct Donation
@@ -33,5 +33,15 @@ impl Donation {
     #[must_use]
     pub fn id(&self) -> &str {
         &self.id
+    }
+}
+
+impl<T: DonationData> From<T> for Donation {
+    fn from(donation: T) -> Self {
+        Self::new(
+            donation.id(),
+            Person::from(donation.from()),
+            donation.amount(),
+        )
     }
 }

@@ -1,3 +1,4 @@
+use crate::PersonData;
 use std::sync::Arc;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -20,5 +21,11 @@ where
     #[must_use]
     pub fn name(&self) -> &str {
         &self.name
+    }
+}
+
+impl<T: PersonData> From<&T> for Person {
+    fn from(data: &T) -> Self {
+        Self::new(data.name())
     }
 }
