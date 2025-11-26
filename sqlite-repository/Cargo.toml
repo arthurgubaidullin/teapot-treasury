@@ -10,5 +10,6 @@ sqlx = { workspace = true, features = [
     "derive",
     "macros",
     "migrate",
+    "json",
 ] }
 serde = { workspace = true, features = ["derive", "rc"] }
