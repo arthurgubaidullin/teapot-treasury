@@ -35,4 +35,19 @@ impl Account {
 
         Self::new(&self.id, &self.name, balance)
     }
+
+    #[must_use]
+    pub fn id(&self) -> &str {
+        &self.id
+    }
+
+    #[must_use]
+    pub fn name(&self) -> &str {
+        &self.name
+    }
+
+    #[must_use]
+    pub const fn balance(&self) -> i64 {
+        self.balance
+    }
 }
