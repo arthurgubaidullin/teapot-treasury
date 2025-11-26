@@ -36,8 +36,8 @@ impl Donation {
     }
 }
 
-impl<T: DonationData> From<T> for Donation {
-    fn from(donation: T) -> Self {
+impl<T: DonationData> From<&T> for Donation {
+    fn from(donation: &T) -> Self {
         Self::new(
             donation.id(),
             Person::from(donation.from()),
