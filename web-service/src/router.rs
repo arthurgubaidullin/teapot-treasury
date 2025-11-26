@@ -1,5 +1,5 @@
-use crate::new_donation::NewDonation;
-use axum::{Json, Router, extract::State, http::StatusCode, response::IntoResponse, routing::post};
+use crate::{donation_list::DonationList, new_donation::NewDonation};
+use axum::{Json, Router, extract::State, http::StatusCode, response::IntoResponse, routing::get};
 use repository::Repository;
 use service::Service;
 
@@ -18,9 +18,21 @@ async fn add_donation<R: Repository>(
         })
 }
 
+async fn list_donations<R: Repository>(State(service): State<Service<R>>) -> impl IntoResponse {
+    service
+        .get_donations()
+        .await
+        .map(DonationList::from)
+        .map_err(|e| {
+            tracing::error!(e);
+
+            StatusCode::INTERNAL_SERVER_ERROR
+        })
+}
+
 fn donations_router<R: Repository + 'static>(service: Service<R>) -> Router {
     Router::new()
-        .route("/", post(add_donation))
+        .route("/", get(list_donations).post(add_donation))
         .with_state(service)
 }
 
