@@ -2896,6 +2896,9 @@ dependencies = [
 [[package]]
 name = "repository"
 version = "0.1.0"
+dependencies = [
+ "rules",
+]
 
 [[package]]
 name = "reqwest"
