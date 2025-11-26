@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["rules", "server"]
+members = ["repository", "rules", "server"]
 
 [workspace.dependencies]
 axum = { version = "0.8" }
