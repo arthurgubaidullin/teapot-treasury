@@ -7,12 +7,12 @@ where
 {
     id: Arc<str>,
     from: Person,
-    amount: usize,
+    amount: u32,
 }
 
 impl Donation {
     #[must_use]
-    pub fn new(id: &str, from: Person, amount: usize) -> Self {
+    pub fn new(id: &str, from: Person, amount: u32) -> Self {
         Self {
             id: id.into(),
             from,
@@ -26,7 +26,7 @@ impl Donation {
     }
 
     #[must_use]
-    pub const fn amount(&self) -> usize {
+    pub const fn amount(&self) -> u32 {
         self.amount
     }
 

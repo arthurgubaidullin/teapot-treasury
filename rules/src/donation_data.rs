@@ -3,7 +3,7 @@ use crate::{Donation, PersonData};
 pub trait DonationData {
     fn id(&self) -> &str;
     fn from(&self) -> impl PersonData;
-    fn amount(&self) -> usize;
+    fn amount(&self) -> u32;
 }
 
 impl DonationData for Donation {
@@ -15,7 +15,7 @@ impl DonationData for Donation {
         self.from()
     }
 
-    fn amount(&self) -> usize {
+    fn amount(&self) -> u32 {
         self.amount()
     }
 }
