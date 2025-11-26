@@ -1,11 +1,8 @@
-use crate::router::router;
 use axum::{extract::MatchedPath, http::Request};
 use std::error::Error;
 use tower_http::trace::TraceLayer;
 use tracing::info_span;
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
-
-mod router;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
@@ -22,7 +19,9 @@ async fn main() -> Result<(), Box<dyn Error>> {
         .with(tracing_subscriber::fmt::layer())
         .init();
 
-    let app = router().layer(
+    let router = web_service::router();
+
+    let app = router.layer(
         TraceLayer::new_for_http().make_span_with(|request: &Request<_>| {
             let matched_path = request
                 .extensions()
