@@ -1,6 +1,6 @@
 use crate::{
     donation_list::DonationList, expense_list::ExpenseList, new_donation::NewDonation,
-    new_expense::NewExpense,
+    new_expense::NewExpense, treasury::Treasury,
 };
 use axum::{Json, Router, extract::State, http::StatusCode, response::IntoResponse, routing::get};
 use repository::Repository;
@@ -60,6 +60,18 @@ async fn list_expenses<R: Repository>(State(service): State<Service<R>>) -> impl
         })
 }
 
+async fn get_treasury<R: Repository>(State(service): State<Service<R>>) -> impl IntoResponse {
+    service
+        .get_treasury_account()
+        .await
+        .map(Treasury::from)
+        .map_err(|e| {
+            tracing::error!(e);
+
+            StatusCode::INTERNAL_SERVER_ERROR
+        })
+}
+
 fn expenses_router<R: Repository + 'static>(service: Service<R>) -> Router {
     Router::new()
         .route("/", get(list_expenses).post(add_expense))
@@ -74,6 +86,8 @@ fn donations_router<R: Repository + 'static>(service: Service<R>) -> Router {
 
 pub fn router<R: Repository + 'static>(service: Service<R>) -> Router {
     Router::new()
+        .route("/treasury", get(get_treasury))
+        .with_state(service.clone())
         .nest("/donations", donations_router(service.clone()))
         .nest("/expenses", expenses_router(service))
 }
