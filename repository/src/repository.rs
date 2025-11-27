@@ -18,6 +18,15 @@ where
         &self,
     ) -> impl Future<Output = Result<Vec<rules::Donation>, Box<dyn Error>>> + Send;
 
+    fn add_expense(
+        &self,
+        expense: rules::Expense,
+    ) -> impl Future<Output = Result<(), Box<dyn Error>>> + Send;
+
+    fn get_expenses(
+        &self,
+    ) -> impl Future<Output = Result<Vec<rules::Expense>, Box<dyn Error>>> + Send;
+
     fn create_account(
         &self,
         account: rules::Account,

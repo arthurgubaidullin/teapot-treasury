@@ -1,3 +1,4 @@
+use crate::expense_record::ExpenseRecord;
 use crate::person_field::PersonField;
 use crate::{account_record::AccountRecord, donation_record::DonationRecord};
 use repository::Repository;
@@ -71,6 +72,39 @@ impl Repository for SqliteRepository {
         let donations = records.iter().map(From::from).collect();
 
         Ok(donations)
+    }
+
+    async fn add_expense(&self, expense: rules::Expense) -> Result<(), Box<dyn Error>> {
+        let expense: ExpenseRecord = expense.into();
+
+        query!(
+            r#"
+                insert into expenses (id, amount) 
+                values (?, ?)
+            "#,
+            expense.id,
+            expense.amount
+        )
+        .execute(&self.executor)
+        .await?;
+
+        Ok(())
+    }
+
+    async fn get_expenses(&self) -> Result<Vec<rules::Expense>, Box<dyn Error>> {
+        let records = query_as!(
+            ExpenseRecord,
+            r#"
+                select  id, amount
+                from expenses
+            "#
+        )
+        .fetch_all(&self.executor)
+        .await?;
+
+        let expenses = records.iter().map(From::from).collect();
+
+        Ok(expenses)
     }
 
     async fn create_account(&self, account: rules::Account) -> Result<(), Box<dyn Error>> {
