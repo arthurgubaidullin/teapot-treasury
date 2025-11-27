@@ -7,3 +7,4 @@ edition = "2024"
 futures = { workspace = true }
 repository = { path = "../repository" }
 rules = { path = "../rules" }
+tracing.workspace = true
