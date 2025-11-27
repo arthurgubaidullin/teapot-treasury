@@ -8,6 +8,18 @@ If you already have VS Code and Docker installed, you can click the badge above 
 
 Experimental. Just for fun.
 
+## Usage
+
+### Quickstart
+
+```shell
+git clone https://github.com/arthurgubaidullin/teapot-treasury.git
+
+docker compose up -d
+
+curl 127.0.0.1:3000 | jq
+```
+
 ## License
 
 Copyright (c) Artur Gubaidullin. All rights reserved.
