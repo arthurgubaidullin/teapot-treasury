@@ -37,7 +37,7 @@ where
         let account = if let Some(account) = account {
             account
         } else {
-            let account = Account::new(id, "", 0);
+            let account = Account::new(id, 0);
 
             self.repository()
                 .create_account(account.clone())

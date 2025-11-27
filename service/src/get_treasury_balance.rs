@@ -13,7 +13,7 @@ where
             .repository()
             .get_account("treasury")
             .await?
-            .unwrap_or_else(|| Account::new("treasury", "", 0));
+            .unwrap_or_else(|| Account::new("treasury", 0));
 
         Ok(account)
     }

@@ -112,11 +112,10 @@ impl Repository for SqliteRepository {
 
         query!(
             r#"
-                insert into accounts (id, name, balance) 
-                values (?, ?, ?)
+                insert into accounts (id, balance) 
+                values (?, ?)
             "#,
             account.id,
-            account.name,
             account.balance
         )
         .execute(&self.executor)
@@ -134,10 +133,9 @@ impl Repository for SqliteRepository {
             query!(
                 r#" 
                     update accounts
-                    set name = ?, balance = ?
+                    set balance = ?
                     where id = ?
                 "#,
-                account.name,
                 account.balance,
                 account.id
             )
@@ -154,7 +152,7 @@ impl Repository for SqliteRepository {
         let record = query_as!(
             AccountRecord,
             r#"
-                select  id, name, balance
+                select  id, balance
                 from accounts
                 where id = ?
             "#,
@@ -172,7 +170,7 @@ impl Repository for SqliteRepository {
         let records = query_as!(
             AccountRecord,
             r#"
-                select  id, name, balance
+                select  id, balance
                 from accounts
             "#
         )

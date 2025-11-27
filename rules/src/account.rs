@@ -4,16 +4,14 @@ use std::sync::Arc;
 #[derive(Debug, Clone)]
 pub struct Account {
     id: Arc<str>,
-    name: Arc<str>,
     balance: i64,
 }
 
 impl Account {
     #[must_use]
-    pub fn new(id: &str, name: &str, balance: i64) -> Self {
+    pub fn new(id: &str, balance: i64) -> Self {
         Self {
             id: id.into(),
-            name: name.into(),
             balance,
         }
     }
@@ -26,7 +24,7 @@ impl Account {
 
         let balance = self.balance + amount;
 
-        Self::new(&self.id, &self.name, balance)
+        Self::new(&self.id, balance)
     }
 
     #[must_use]
@@ -37,17 +35,12 @@ impl Account {
 
         let balance = self.balance - amount;
 
-        Self::new(&self.id, &self.name, balance)
+        Self::new(&self.id, balance)
     }
 
     #[must_use]
     pub fn id(&self) -> &str {
         &self.id
-    }
-
-    #[must_use]
-    pub fn name(&self) -> &str {
-        &self.name
     }
 
     #[must_use]
@@ -58,6 +51,6 @@ impl Account {
 
 impl<T: AccountData> From<&T> for Account {
     fn from(data: &T) -> Self {
-        Self::new(data.id(), data.name(), data.balance())
+        Self::new(data.id(), data.balance())
     }
 }
