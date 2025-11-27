@@ -1,14 +1,13 @@
 use crate::Service;
 use repository::Repository;
 use rules::Account;
-use std::error::Error;
+use std::{error::Error, fmt::Display};
 
 impl<R> Service<R>
 where
     R: Repository,
     Self: Send + Sync,
 {
-    #[allow(clippy::future_not_send)]
     pub async fn transfer_funds(
         &self,
         from: &str,
@@ -28,15 +27,26 @@ where
         Ok(())
     }
 
-    async fn get_or_create_account(&self, id: &str) -> Result<Account, Box<dyn Error>> {
-        let account = self.repository().get_account(id).await?;
+    async fn get_or_create_account(&self, id: &str) -> Result<Account, GetOrCreateAccountError> {
+        let account = self.repository().get_account(id).await.map_err(|error| {
+            tracing::error!(error);
+
+            GetOrCreateAccountError
+        })?;
 
         let account = if let Some(account) = account {
             account
         } else {
             let account = Account::new(id, "", 0);
 
-            self.repository().create_account(account.clone()).await?;
+            self.repository()
+                .create_account(account.clone())
+                .await
+                .map_err(|error| {
+                    tracing::error!(error);
+
+                    GetOrCreateAccountError
+                })?;
 
             account
         };
@@ -44,3 +54,16 @@ where
         Ok(account)
     }
 }
+
+#[derive(Debug)]
+pub struct GetOrCreateAccountError
+where
+    Self: Send + Sync;
+
+impl Display for GetOrCreateAccountError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "Failed to get or create an account.")
+    }
+}
+
+impl Error for GetOrCreateAccountError {}
