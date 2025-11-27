@@ -16,6 +16,7 @@ services:
         APP_NAME: server
     environment:
       DATABASE_FILE: sqlite:/db-data/teapot-treasury.db?mode=rwc
+      PORT: 3000
     ports:
       - 3000:3000
     volumes:
