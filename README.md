@@ -15,9 +15,76 @@ Experimental. Just for fun.
 ```shell
 git clone https://github.com/arthurgubaidullin/teapot-treasury.git
 
+cd teapot-treasury
+
 docker compose up -d
 
 curl 127.0.0.1:3000 | jq
+```
+
+### API Endpoints
+
+#### POST /donations
+
+Records a new donation.
+
+Request Headers:
+
+```
+Content-Type: application/json
+```
+
+Request Body:
+
+```json
+{
+  "id": "test",
+  "from_person": "loki",
+  "amount": 9000
+}
+```
+
+Response status code:
+
+```json
+201
+```
+
+#### POST /expenses
+
+Records a new expense.
+
+Request Headers:
+
+```
+Content-Type: application/json
+```
+
+Request Body:
+
+```json
+{
+  "id": "test",
+  "amount": 100
+}
+```
+
+Response status code:
+
+```json
+201
+```
+
+#### GET /treasury
+
+Retrieves the balance of treasury.
+
+Response:
+
+```json
+{
+  "balance": 8900
+}
 ```
 
 ## License
