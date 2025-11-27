@@ -1,6 +1,7 @@
 use crate::{DonationData, Person};
 use std::sync::Arc;
 
+#[derive(Debug, Clone)]
 pub struct Donation
 where
     Self: Send + Sync,
@@ -10,7 +11,10 @@ where
     amount: i64,
 }
 
-impl Donation {
+impl Donation
+where
+    Self: Send + Sync,
+{
     #[must_use]
     pub fn new(id: &str, from: Person, amount: i64) -> Self {
         Self {
