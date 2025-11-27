@@ -25,3 +25,7 @@ curl 127.0.0.1:3000 | jq
 Copyright (c) Artur Gubaidullin. All rights reserved.
 
 Licensed under the [MIT](LICENSE) license.
+
+## Contribution
+
+Unless you explicitly state otherwise, any Contribution intentionally submitted for inclusion in the work by you, as defined in the [MIT](LICENSE) license, shall be licensed as above, without any additional terms or conditions.
