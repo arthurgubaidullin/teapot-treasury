@@ -12,9 +12,9 @@ where
         &self,
         new_donation: &impl NewDonation,
     ) -> Result<(), Box<dyn Error>> {
-        let donation = self.add_donation_to_repository(new_donation).await?;
+        let _ = self.add_donation_to_repository(new_donation).await?;
 
-        self.transfer_funds(donation.from().name(), "treasury", new_donation.amount())
+        self.transfer_funds("persons", "treasury", new_donation.amount())
             .await?;
 
         Ok(())
