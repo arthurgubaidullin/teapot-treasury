@@ -1,9 +1,16 @@
 use axum::{extract::MatchedPath, http::Request};
-use sqlx::{SqlitePool, migrate};
-use std::{env, error::Error};
+use sqlx::{
+    migrate,
+    sqlite::{SqliteAutoVacuum, SqliteConnectOptions, SqliteJournalMode, SqlitePoolOptions},
+};
+use std::{env, error::Error, str::FromStr as _};
 use tower_http::trace::TraceLayer;
 use tracing::info_span;
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
+
+static DEFAULT_HOST: &str = "127.0.0.1";
+static DEFAULT_PORT: &str = "3000";
+static DEFAULT_DATABASE_FILE: &str = "teapot-treasury.db";
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
@@ -20,10 +27,18 @@ async fn main() -> Result<(), Box<dyn Error>> {
         .with(tracing_subscriber::fmt::layer())
         .init();
 
-    let database_url =
-        env::var("DATABASE_URL").unwrap_or_else(|_| "sqlite:teapot-treasury.db".to_string());
+    let database_file =
+        env::var("DATABASE_FILE").unwrap_or_else(|_| DEFAULT_DATABASE_FILE.to_string());
 
-    let connections = SqlitePool::connect_lazy(&database_url)?;
+    let options = SqliteConnectOptions::from_str(&database_file)?
+        .create_if_missing(true)
+        .foreign_keys(true)
+        .auto_vacuum(SqliteAutoVacuum::Full)
+        .journal_mode(SqliteJournalMode::Persist);
+
+    let connections = SqlitePoolOptions::new()
+        .max_connections(1)
+        .connect_lazy_with(options);
 
     migrate!("../migrations").run(&connections).await?;
 
@@ -47,7 +62,13 @@ async fn main() -> Result<(), Box<dyn Error>> {
         }),
     );
 
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await?;
+    let host = env::var("HOST").unwrap_or_else(|_| DEFAULT_HOST.to_string());
+
+    let port = env::var("PORT").unwrap_or_else(|_| DEFAULT_PORT.to_string());
+
+    let addr = format!("{host}:{port}");
+
+    let listener = tokio::net::TcpListener::bind(addr).await?;
 
     tracing::debug!("listening on {}", listener.local_addr()?);
 
