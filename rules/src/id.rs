@@ -7,7 +7,7 @@ pub struct Id(Arc<str>);
 impl Id {
     pub fn new(value: &str) -> Result<Self, Error> {
         if value.is_empty() {
-            return Err("Id is too short.".into());
+            return Err("Id is too short".into());
         }
 
         Ok(Self(value.into()))
