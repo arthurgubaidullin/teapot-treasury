@@ -14,12 +14,7 @@ where
         let expense = self.add_expense_to_repository(new_expense).await?;
 
         self.transfer_funds("treasury", "teapot", new_expense.amount())
-            .await
-            .map_err(|error| {
-                tracing::error!(error);
-
-                ServiceError::InternalError
-            })?;
+            .await?;
 
         Ok(expense)
     }

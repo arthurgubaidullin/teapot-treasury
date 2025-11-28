@@ -1,7 +1,6 @@
-use crate::Service;
+use crate::{Service, ServiceError};
 use repository::Repository;
 use rules::Account;
-use std::{error::Error, fmt::Display};
 
 impl<R> Service<R>
 where
@@ -13,7 +12,7 @@ where
         from: &str,
         to: &str,
         amount: i64,
-    ) -> Result<(), Box<dyn Error>> {
+    ) -> Result<(), ServiceError> {
         let (from, to) = futures::join!(
             self.get_or_create_account(from),
             self.get_or_create_account(to)
@@ -22,16 +21,23 @@ where
         let from = from?.withdraw(amount);
         let to = to?.deposit(amount);
 
-        self.repository().update_accounts(vec![to, from]).await?;
+        self.repository()
+            .update_accounts(vec![to, from])
+            .await
+            .map_err(|error| {
+                tracing::error!(error);
+
+                ServiceError::InternalError
+            })?;
 
         Ok(())
     }
 
-    async fn get_or_create_account(&self, id: &str) -> Result<Account, GetOrCreateAccountError> {
+    async fn get_or_create_account(&self, id: &str) -> Result<Account, ServiceError> {
         let account = self.repository().get_account(id).await.map_err(|error| {
             tracing::error!(error);
 
-            GetOrCreateAccountError
+            ServiceError::InternalError
         })?;
 
         let account = if let Some(account) = account {
@@ -45,7 +51,7 @@ where
                 .map_err(|error| {
                     tracing::error!(error);
 
-                    GetOrCreateAccountError
+                    ServiceError::InternalError
                 })?;
 
             account
@@ -54,16 +60,3 @@ where
         Ok(account)
     }
 }
-
-#[derive(Debug)]
-pub struct GetOrCreateAccountError
-where
-    Self: Send + Sync;
-
-impl Display for GetOrCreateAccountError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "Failed to get or create an account.")
-    }
-}
-
-impl Error for GetOrCreateAccountError {}

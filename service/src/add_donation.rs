@@ -14,12 +14,7 @@ where
         let donation = self.add_donation_to_repository(new_donation).await?;
 
         self.transfer_funds("persons", "treasury", new_donation.amount())
-            .await
-            .map_err(|error| {
-                tracing::error!(error);
-
-                ServiceError::InternalError
-            })?;
+            .await?;
 
         Ok(donation)
     }
