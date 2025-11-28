@@ -21,7 +21,7 @@ where
     fn add_expense(
         &self,
         expense: rules::Expense,
-    ) -> impl Future<Output = Result<(), Box<dyn Error>>> + Send;
+    ) -> impl Future<Output = Result<Option<rules::Expense>, Box<dyn Error>>> + Send;
 
     fn get_expenses(
         &self,

@@ -1,5 +1,5 @@
 use crate::{
-    donation::Donation, donation_list::DonationList, expense_list::ExpenseList,
+    donation::Donation, donation_list::DonationList, expense::Expense, expense_list::ExpenseList,
     new_donation::NewDonation, new_expense::NewExpense, service_error::ServiceError,
     treasury::Treasury,
 };
@@ -34,12 +34,9 @@ async fn add_expense<R: Repository>(
     service
         .add_expense(&new_expense)
         .await
-        .map(|()| StatusCode::CREATED)
-        .map_err(|e| {
-            tracing::error!(e);
-
-            StatusCode::INTERNAL_SERVER_ERROR
-        })
+        .map(Expense::from)
+        .map(|expense| (StatusCode::CREATED, expense))
+        .map_err(ServiceError::from)
 }
 
 async fn list_expenses<R: Repository>(State(service): State<Service<R>>) -> impl IntoResponse {

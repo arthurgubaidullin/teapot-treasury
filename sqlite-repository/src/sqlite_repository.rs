@@ -82,21 +82,29 @@ impl Repository for SqliteRepository {
         Ok(donations)
     }
 
-    async fn add_expense(&self, expense: rules::Expense) -> Result<(), Box<dyn Error>> {
-        let expense: ExpenseRecord = expense.into();
+    async fn add_expense(
+        &self,
+        expense: rules::Expense,
+    ) -> Result<Option<rules::Expense>, Box<dyn Error>> {
+        let record: ExpenseRecord = expense.clone().into();
 
-        query!(
+        let result = query!(
             r#"
                 insert into expenses (id, amount) 
                 values (?, ?)
+                on conflict (id) do nothing
             "#,
-            expense.id,
-            expense.amount
+            record.id,
+            record.amount
         )
         .execute(&self.executor)
         .await?;
 
-        Ok(())
+        if result.rows_affected() == 0 {
+            return Ok(None);
+        }
+
+        Ok(Some(expense))
     }
 
     async fn get_expenses(&self) -> Result<Vec<rules::Expense>, Box<dyn Error>> {
