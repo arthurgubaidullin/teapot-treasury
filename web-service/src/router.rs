@@ -1,6 +1,7 @@
 use crate::{
-    donation_list::DonationList, expense_list::ExpenseList, new_donation::NewDonation,
-    new_expense::NewExpense, service_error::ServiceError, treasury::Treasury,
+    donation::Donation, donation_list::DonationList, expense_list::ExpenseList,
+    new_donation::NewDonation, new_expense::NewExpense, service_error::ServiceError,
+    treasury::Treasury,
 };
 use axum::{Json, Router, extract::State, http::StatusCode, response::IntoResponse, routing::get};
 use repository::Repository;
@@ -13,7 +14,8 @@ async fn add_donation<R: Repository>(
     service
         .add_donation(&new_donation)
         .await
-        .map(|()| StatusCode::CREATED)
+        .map(Donation::from)
+        .map(|donation| (StatusCode::CREATED, donation))
         .map_err(ServiceError::from)
 }
 

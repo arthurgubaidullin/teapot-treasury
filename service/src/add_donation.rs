@@ -7,8 +7,11 @@ where
     R: Repository,
     Self: Send + Sync,
 {
-    pub async fn add_donation(&self, new_donation: &impl NewDonation) -> Result<(), ServiceError> {
-        let _ = self.add_donation_to_repository(new_donation).await?;
+    pub async fn add_donation(
+        &self,
+        new_donation: &impl NewDonation,
+    ) -> Result<Donation, ServiceError> {
+        let donation = self.add_donation_to_repository(new_donation).await?;
 
         self.transfer_funds("persons", "treasury", new_donation.amount())
             .await
@@ -18,7 +21,7 @@ where
                 ServiceError::InternalError
             })?;
 
-        Ok(())
+        Ok(donation)
     }
 
     async fn add_donation_to_repository(
