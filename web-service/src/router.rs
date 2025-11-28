@@ -56,11 +56,7 @@ async fn get_treasury<R: Repository>(State(service): State<Service<R>>) -> impl 
         .get_treasury_account()
         .await
         .map(Treasury::from)
-        .map_err(|e| {
-            tracing::error!(e);
-
-            StatusCode::INTERNAL_SERVER_ERROR
-        })
+        .map_err(ServiceError::from)
 }
 
 fn expenses_router<R: Repository + 'static>(service: Service<R>) -> Router {
