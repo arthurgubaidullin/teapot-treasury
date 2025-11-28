@@ -1,5 +1,8 @@
 use crate::{DonationData, Person};
-use std::sync::Arc;
+use std::{
+    fmt::{self},
+    sync::Arc,
+};
 
 #[derive(Debug, Clone)]
 pub struct Donation
@@ -47,5 +50,11 @@ impl<T: DonationData> From<&T> for Donation {
             Person::from(donation.from()),
             donation.amount(),
         )
+    }
+}
+
+impl fmt::Display for Donation {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "Donation (id={})", self.id())
     }
 }
