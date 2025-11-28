@@ -10,6 +10,7 @@ where
 {
     InternalError,
     AlreadyExists(String),
+    PreconditionFailed(String),
 }
 
 impl Display for ServiceError
@@ -23,6 +24,9 @@ where
             }
             Self::AlreadyExists(entity) => {
                 write!(f, "{entity} already exists.")
+            }
+            Self::PreconditionFailed(cause) => {
+                write!(f, "Invalid precondition: {cause}.")
             }
         }
     }

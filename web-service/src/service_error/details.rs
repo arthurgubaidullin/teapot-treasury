@@ -21,9 +21,9 @@ impl ErrorDetails {
 impl From<ServiceError> for ErrorDetails {
     fn from(error: ServiceError) -> Self {
         match error {
-            ServiceError::InternalError | ServiceError::AlreadyExists(_) => {
-                Self::new(vec![&error.to_string()])
-            }
+            ServiceError::InternalError
+            | ServiceError::AlreadyExists(_)
+            | ServiceError::PreconditionFailed(_) => Self::new(vec![&error.to_string()]),
         }
     }
 }
