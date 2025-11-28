@@ -23,7 +23,8 @@ where
         &self,
         new_donation: &impl NewDonation,
     ) -> Result<Donation, ServiceError> {
-        let from_person = Person::new(new_donation.from_person());
+        let from_person = Person::new(new_donation.from_person())
+            .map_err(|error| ServiceError::PreconditionFailed(error.to_string()))?;
 
         let id = Id::new(new_donation.id())
             .map_err(|error| ServiceError::PreconditionFailed(error.to_string()))?;

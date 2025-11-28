@@ -1,4 +1,4 @@
-use crate::PersonData;
+use crate::Error;
 use std::sync::Arc;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -13,19 +13,16 @@ impl Person
 where
     Self: Send + Sync + Clone,
 {
-    #[must_use]
-    pub fn new(name: &str) -> Self {
-        Self { name: name.into() }
+    pub fn new(name: &str) -> Result<Self, Error> {
+        if name.is_empty() {
+            return Err("name is too short".into());
+        }
+
+        Ok(Self { name: name.into() })
     }
 
     #[must_use]
     pub fn name(&self) -> &str {
         &self.name
-    }
-}
-
-impl<T: PersonData> From<&T> for Person {
-    fn from(data: &T) -> Self {
-        Self::new(data.name())
     }
 }
