@@ -1,6 +1,6 @@
 use crate::{NewExpense, Service, ServiceError};
 use repository::Repository;
-use rules::Expense;
+use rules::{Amount, Expense, Id};
 
 impl<R> Service<R>
 where
@@ -23,7 +23,11 @@ where
         &self,
         new_expense: &impl NewExpense,
     ) -> Result<Expense, ServiceError> {
-        let expense = Expense::new(new_expense.id(), new_expense.amount());
+        let id = Id::new(new_expense.id())?;
+
+        let amount = Amount::new(new_expense.amount())?;
+
+        let expense = Expense::new(id, amount);
 
         let expense = self
             .repository()

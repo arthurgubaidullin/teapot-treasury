@@ -2,7 +2,6 @@ use crate::expense_record::ExpenseRecord;
 use crate::person_field::PersonField;
 use crate::{account_record::AccountRecord, donation_record::DonationRecord};
 use repository::Repository;
-use rules::{Donation, recreate_donation};
 use sqlx::{Pool, Sqlite, query, query_as, types::Json};
 use std::{convert::Into, error::Error};
 
@@ -64,7 +63,7 @@ impl Repository for SqliteRepository {
         .fetch_optional(&self.executor)
         .await?
         .as_ref()
-        .map(recreate_donation)
+        .map(rules::recreate_donation)
         .transpose()?;
 
         Ok(donation)
@@ -83,8 +82,8 @@ impl Repository for SqliteRepository {
 
         let donations = records
             .iter()
-            .map(recreate_donation)
-            .collect::<Result<Vec<Donation>, _>>()?;
+            .map(rules::recreate_donation)
+            .collect::<Result<Vec<rules::Donation>, _>>()?;
 
         Ok(donations)
     }
@@ -125,7 +124,10 @@ impl Repository for SqliteRepository {
         .fetch_all(&self.executor)
         .await?;
 
-        let expenses = records.iter().map(From::from).collect();
+        let expenses = records
+            .iter()
+            .map(rules::recreate_expense)
+            .collect::<Result<Vec<rules::Expense>, _>>()?;
 
         Ok(expenses)
     }

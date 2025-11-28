@@ -10,6 +10,7 @@ mod id;
 mod person;
 mod person_data;
 mod recreate_donation;
+mod recreate_expense;
 
 pub use account::Account;
 pub use account_data::AccountData;
@@ -23,3 +24,4 @@ pub use id::Id;
 pub use person::Person;
 pub use person_data::PersonData;
 pub use recreate_donation::recreate_donation;
+pub use recreate_expense::recreate_expense;
