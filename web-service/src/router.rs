@@ -24,11 +24,7 @@ async fn list_donations<R: Repository>(State(service): State<Service<R>>) -> imp
         .get_donations()
         .await
         .map(DonationList::from)
-        .map_err(|e| {
-            tracing::error!(e);
-
-            StatusCode::INTERNAL_SERVER_ERROR
-        })
+        .map_err(ServiceError::from)
 }
 
 async fn add_expense<R: Repository>(
