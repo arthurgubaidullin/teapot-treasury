@@ -1,5 +1,6 @@
 mod account;
 mod account_data;
+mod amount;
 mod donation;
 mod donation_data;
 mod error;
@@ -12,6 +13,7 @@ mod recreate_donation;
 
 pub use account::Account;
 pub use account_data::AccountData;
+pub use amount::Amount;
 pub use donation::Donation;
 pub use donation_data::DonationData;
 pub use error::Error;
