@@ -5,6 +5,7 @@ mod expense_list;
 mod new_donation;
 mod new_expense;
 mod router;
+mod service_error;
 mod treasury;
 
 pub use router::router;
