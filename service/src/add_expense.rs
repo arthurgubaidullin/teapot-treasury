@@ -25,14 +25,16 @@ where
     ) -> Result<Expense, ServiceError> {
         let expense = Expense::new(new_expense.id(), new_expense.amount());
 
-        self.repository()
+        let expense = self
+            .repository()
             .add_expense(expense.clone())
             .await
             .map_err(|error| {
                 tracing::error!(error);
 
                 ServiceError::InternalError
-            })?;
+            })?
+            .ok_or_else(|| ServiceError::AlreadyExists(format!("Expense (id={})", expense.id())))?;
 
         Ok(expense)
     }
