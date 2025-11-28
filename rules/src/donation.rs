@@ -1,15 +1,12 @@
-use crate::{DonationData, Person};
-use std::{
-    fmt::{self},
-    sync::Arc,
-};
+use crate::{Person, id::Id};
+use std::fmt::{self, Debug};
 
 #[derive(Debug, Clone)]
 pub struct Donation
 where
     Self: Send + Sync,
 {
-    id: Arc<str>,
+    id: Id,
     from: Person,
     amount: i64,
 }
@@ -19,12 +16,8 @@ where
     Self: Send + Sync,
 {
     #[must_use]
-    pub fn new(id: &str, from: Person, amount: i64) -> Self {
-        Self {
-            id: id.into(),
-            from,
-            amount,
-        }
+    pub const fn new(id: Id, from: Person, amount: i64) -> Self {
+        Self { id, from, amount }
     }
 
     #[must_use]
@@ -39,17 +32,7 @@ where
 
     #[must_use]
     pub fn id(&self) -> &str {
-        &self.id
-    }
-}
-
-impl<T: DonationData> From<&T> for Donation {
-    fn from(donation: &T) -> Self {
-        Self::new(
-            donation.id(),
-            Person::from(donation.from()),
-            donation.amount(),
-        )
+        self.id.as_ref()
     }
 }
 

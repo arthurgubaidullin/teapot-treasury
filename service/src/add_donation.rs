@@ -1,6 +1,6 @@
 use crate::{NewDonation, Service, service_error::ServiceError};
 use repository::Repository;
-use rules::{Donation, Person};
+use rules::{Donation, Id, Person};
 
 impl<R> Service<R>
 where
@@ -25,11 +25,10 @@ where
     ) -> Result<Donation, ServiceError> {
         let from_person = Person::new(new_donation.from_person());
 
-        let donation = Donation::new(
-            new_donation.id(),
-            from_person.clone(),
-            new_donation.amount(),
-        );
+        let id = Id::new(new_donation.id())
+            .map_err(|error| ServiceError::PreconditionFailed(error.to_string()))?;
+
+        let donation = Donation::new(id, from_person.clone(), new_donation.amount());
 
         let donation = self
             .repository()
