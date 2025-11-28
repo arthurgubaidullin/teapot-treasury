@@ -14,7 +14,7 @@ where
 {
     pub fn new(value: i64) -> Result<Self, Error> {
         if value < 1 {
-            return Err(Error::new("amount is below zero"));
+            return Err(Error::new("Amount is below 1"));
         }
 
         Ok(Self { value })
