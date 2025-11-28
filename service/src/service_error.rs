@@ -33,3 +33,9 @@ where
 }
 
 impl Error for ServiceError {}
+
+impl From<rules::Error> for ServiceError {
+    fn from(error: rules::Error) -> Self {
+        Self::PreconditionFailed(error.to_string())
+    }
+}
