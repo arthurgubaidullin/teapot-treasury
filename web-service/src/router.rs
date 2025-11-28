@@ -44,11 +44,7 @@ async fn list_expenses<R: Repository>(State(service): State<Service<R>>) -> impl
         .get_expenses()
         .await
         .map(ExpenseList::from)
-        .map_err(|e| {
-            tracing::error!(e);
-
-            StatusCode::INTERNAL_SERVER_ERROR
-        })
+        .map_err(ServiceError::from)
 }
 
 async fn get_treasury<R: Repository>(State(service): State<Service<R>>) -> impl IntoResponse {
