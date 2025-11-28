@@ -24,22 +24,30 @@ where
 }
 
 impl Repository for SqliteRepository {
-    async fn add_donation(&self, donation: rules::Donation) -> Result<(), Box<dyn Error>> {
-        let donation: DonationRecord = donation.into();
+    async fn add_donation(
+        &self,
+        donation: rules::Donation,
+    ) -> Result<Option<rules::Donation>, Box<dyn Error>> {
+        let record: DonationRecord = donation.clone().into();
 
-        query!(
+        let result = query!(
             r#"
                 insert into donations (id, from_person, amount) 
                 values (?, ?, ?)
+                on conflict (id) do nothing
             "#,
-            donation.id,
-            donation.from_person,
-            donation.amount
+            record.id,
+            record.from_person,
+            record.amount
         )
         .execute(&self.executor)
         .await?;
 
-        Ok(())
+        if result.rows_affected() == 0 {
+            return Ok(None);
+        }
+
+        Ok(Some(donation))
     }
 
     async fn get_donation(&self, id: &str) -> Result<Option<rules::Donation>, Box<dyn Error>> {

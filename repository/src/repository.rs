@@ -7,7 +7,7 @@ where
     fn add_donation(
         &self,
         donation: rules::Donation,
-    ) -> impl Future<Output = Result<(), Box<dyn Error>>> + Send;
+    ) -> impl Future<Output = Result<Option<rules::Donation>, Box<dyn Error>>> + Send;
 
     fn get_donation(
         &self,
