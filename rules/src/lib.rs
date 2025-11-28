@@ -5,6 +5,7 @@ mod donation_data;
 mod error;
 mod expense;
 mod expense_data;
+mod id;
 mod person;
 mod person_data;
 
@@ -15,5 +16,6 @@ pub use donation_data::DonationData;
 pub use error::Error;
 pub use expense::Expense;
 pub use expense_data::ExpenseData;
+pub use id::Id;
 pub use person::Person;
 pub use person_data::PersonData;
