@@ -1,21 +1,22 @@
-use crate::{NewDonation, Service};
+use crate::{NewDonation, Service, service_error::ServiceError};
 use repository::Repository;
 use rules::{Donation, Person};
-use std::error::Error;
 
 impl<R> Service<R>
 where
     R: Repository,
     Self: Send + Sync,
 {
-    pub async fn add_donation(
-        &self,
-        new_donation: &impl NewDonation,
-    ) -> Result<(), Box<dyn Error>> {
+    pub async fn add_donation(&self, new_donation: &impl NewDonation) -> Result<(), ServiceError> {
         let _ = self.add_donation_to_repository(new_donation).await?;
 
         self.transfer_funds("persons", "treasury", new_donation.amount())
-            .await?;
+            .await
+            .map_err(|error| {
+                tracing::error!(error);
+
+                ServiceError::InternalError
+            })?;
 
         Ok(())
     }
@@ -23,7 +24,7 @@ where
     async fn add_donation_to_repository(
         &self,
         new_donation: &impl NewDonation,
-    ) -> Result<Donation, Box<dyn Error>> {
+    ) -> Result<Donation, ServiceError> {
         let from_person = Person::new(new_donation.from_person());
 
         let donation = Donation::new(
@@ -32,7 +33,18 @@ where
             new_donation.amount(),
         );
 
-        self.repository().add_donation(donation.clone()).await?;
+        let donation = self
+            .repository()
+            .add_donation(donation.clone())
+            .await
+            .map_err(|error| {
+                tracing::error!(error);
+
+                ServiceError::InternalError
+            })?
+            .ok_or_else(|| {
+                ServiceError::AlreadyExists(format!("Donation (id={})", donation.id()))
+            })?;
 
         Ok(donation)
     }
