@@ -1,4 +1,4 @@
-use crate::{Person, id::Id};
+use crate::{Amount, Person, id::Id};
 use std::fmt::{self, Debug};
 
 #[derive(Debug, Clone)]
@@ -8,7 +8,7 @@ where
 {
     id: Id,
     from: Person,
-    amount: i64,
+    amount: Amount,
 }
 
 impl Donation
@@ -16,7 +16,7 @@ where
     Self: Send + Sync,
 {
     #[must_use]
-    pub const fn new(id: Id, from: Person, amount: i64) -> Self {
+    pub const fn new(id: Id, from: Person, amount: Amount) -> Self {
         Self { id, from, amount }
     }
 
@@ -26,8 +26,8 @@ where
     }
 
     #[must_use]
-    pub const fn amount(&self) -> i64 {
-        self.amount
+    pub fn amount(&self) -> i64 {
+        self.amount.clone().into()
     }
 
     #[must_use]
